@@ -2,63 +2,25 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\DemoData;
 use Illuminate\Http\Request;
 
 class IncidenciaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        // TODO (backend): incidencias del trabajador autenticado.
+        return view('trabajadores.incidencias.index', ['incidencias' => DemoData::incidencias()]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('trabajadores.incidencias.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        // TODO (backend): validar (tipo, fecha, descripcion) y guardar.
+        return redirect()->route('trabajador.incidencias.index')->with('success', 'Incidencia enviada (demo: falta implementar el guardado).');
     }
 }

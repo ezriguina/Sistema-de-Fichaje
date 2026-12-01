@@ -2,63 +2,52 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\DemoData;
 use Illuminate\Http\Request;
 
 class EmpresaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        // TODO (backend): Empresa::paginate(10)
+        return view('admin.empresas.index', ['empresas' => DemoData::empresas()]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('admin.empresas.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        // TODO (backend): validar y guardar.
+        return redirect()->route('admin.empresas.index')->with('success', 'Empresa creada (demo: falta implementar el guardado).');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(string $id)
     {
-        //
+        // TODO (backend): Empresa::findOrFail($id)
+        $empresa = DemoData::empresas()->firstWhere('id', (int) $id) ?? abort(404);
+
+        return view('admin.empresas.show', ['empresa' => $empresa, 'trabajadores' => DemoData::trabajadores()->take(3)]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(string $id)
     {
-        //
+        $empresa = DemoData::empresas()->firstWhere('id', (int) $id) ?? abort(404);
+
+        return view('admin.empresas.edit', ['empresa' => $empresa]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
-        //
+        // TODO (backend): validar y actualizar.
+        return redirect()->route('admin.empresas.show', $id)->with('success', 'Empresa actualizada (demo).');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
-        //
+        // TODO (backend): eliminar.
+        return redirect()->route('admin.empresas.index')->with('success', 'Empresa eliminada (demo).');
     }
 }

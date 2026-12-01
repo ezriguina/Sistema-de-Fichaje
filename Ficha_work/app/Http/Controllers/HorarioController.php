@@ -2,63 +2,44 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\DemoData;
 use Illuminate\Http\Request;
 
 class HorarioController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        // TODO (backend): Horario::all()
+        return view('admin.horarios.index', ['horarios' => DemoData::horarios()]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('admin.horarios.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        // TODO (backend): validar y guardar.
+        return redirect()->route('admin.horarios.index')->with('success', 'Horario creado (demo: falta implementar el guardado).');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(string $id)
     {
-        //
+        $horario = DemoData::horarios()->firstWhere('id', (int) $id) ?? abort(404);
+
+        return view('admin.horarios.edit', ['horario' => $horario]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
-        //
+        // TODO (backend): validar y actualizar.
+        return redirect()->route('admin.horarios.index')->with('success', 'Horario actualizado (demo).');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
-        //
+        // TODO (backend): eliminar.
+        return redirect()->route('admin.horarios.index')->with('success', 'Horario eliminado (demo).');
     }
 }

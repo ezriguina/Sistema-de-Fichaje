@@ -2,63 +2,61 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\DemoData;
 use Illuminate\Http\Request;
 
 class TrabajadorController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        // TODO (backend): Trabajador::paginate(10)
+        return view('admin.trabajadores.index', ['trabajadores' => DemoData::trabajadores()]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('admin.trabajadores.create', [
+            'empresas' => DemoData::empresas(),
+            'horarios' => DemoData::horarios(),
+        ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        // TODO (backend): validar y guardar.
+        return redirect()->route('admin.trabajadores.index')->with('success', 'Trabajador creado (demo: falta implementar el guardado).');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(string $id)
     {
-        //
+        $trabajador = DemoData::trabajadores()->firstWhere('id', (int) $id) ?? abort(404);
+
+        return view('admin.trabajadores.show', [
+            'trabajador' => $trabajador,
+            'fichajes' => DemoData::misFichajes()->take(4),
+        ]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(string $id)
     {
-        //
+        $trabajador = DemoData::trabajadores()->firstWhere('id', (int) $id) ?? abort(404);
+
+        return view('admin.trabajadores.edit', [
+            'trabajador' => $trabajador,
+            'empresas' => DemoData::empresas(),
+            'horarios' => DemoData::horarios(),
+        ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
-        //
+        // TODO (backend): validar y actualizar.
+        return redirect()->route('admin.trabajadores.show', $id)->with('success', 'Trabajador actualizado (demo).');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
-        //
+        // TODO (backend): eliminar.
+        return redirect()->route('admin.trabajadores.index')->with('success', 'Trabajador eliminado (demo).');
     }
 }

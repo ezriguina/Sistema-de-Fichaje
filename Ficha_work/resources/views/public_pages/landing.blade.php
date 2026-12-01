@@ -1,4 +1,64 @@
+@php
+    $siteName = 'WorkTrack';
+    $title = 'WorkTrack | Control horario y registro de jornada online para empresas';
+    $description = 'Software de control horario: ficha entradas, salidas y pausas, gestiona trabajadores, horarios e incidencias y genera informes de jornada en minutos.';
+    $canonical = url('/');
 
+    /* Preguntas frecuentes: una sola fuente para el HTML y para los datos estructurados (FAQPage) */
+    $faqs = [
+        ['q' => '¿Qué es WorkTrack?',
+         'a' => 'WorkTrack es una plataforma web de control horario. Permite a los trabajadores fichar su entrada, pausas y salida, y a la empresa gestionar plantillas, horarios, incidencias e informes desde un único panel.'],
+        ['q' => '¿Cómo ficha un trabajador su jornada?',
+         'a' => 'Desde su panel personal, con un solo clic: iniciar jornada, pausar y finalizar. El sistema calcula automáticamente el tiempo trabajado y lo guarda en su historial.'],
+        ['q' => '¿Puedo ver los informes de horas de mis trabajadores?',
+         'a' => 'Sí. El administrador dispone de informes mensuales por trabajador con días trabajados, horas realizadas frente a las esperadas e incidencias, y puede imprimirlos o guardarlos en PDF.'],
+        ['q' => '¿Qué pasa si un trabajador olvida fichar?',
+         'a' => 'Puede enviar una incidencia indicando el motivo y la hora correcta. La empresa la revisa y la aprueba o rechaza, y queda constancia de todo el proceso.'],
+        ['q' => '¿Sirve para cumplir con el registro de jornada obligatorio?',
+         'a' => 'WorkTrack facilita el registro diario de la jornada de cada trabajador, que es una obligación legal en España. Te recomendamos consultar con tu asesoría laboral los requisitos concretos de tu empresa.'],
+        ['q' => '¿Puedo gestionar varias empresas y horarios distintos?',
+         'a' => 'Sí. Puedes dar de alta varias empresas, definir turnos (mañana, tarde, jornada partida...) y asignar a cada trabajador el horario que le corresponde.'],
+    ];
+
+    /* Datos estructurados (JSON-LD) */
+    $schema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'Organization',
+                '@id' => $canonical . '#organization',
+                'name' => $siteName,
+                'url' => $canonical,
+                'logo' => asset('favicon.svg'),
+            ],
+            [
+                '@type' => 'WebSite',
+                '@id' => $canonical . '#website',
+                'url' => $canonical,
+                'name' => $siteName,
+                'inLanguage' => 'es-ES',
+                'publisher' => ['@id' => $canonical . '#organization'],
+            ],
+            [
+                '@type' => 'SoftwareApplication',
+                'name' => $siteName,
+                'description' => $description,
+                'applicationCategory' => 'BusinessApplication',
+                'operatingSystem' => 'Web',
+                'inLanguage' => 'es-ES',
+                'url' => $canonical,
+            ],
+            [
+                '@type' => 'FAQPage',
+                'mainEntity' => array_map(fn ($f) => [
+                    '@type' => 'Question',
+                    'name' => $f['q'],
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']],
+                ], $faqs),
+            ],
+        ],
+    ];
+@endphp
 <!DOCTYPE html>
 <html lang="es">
 
@@ -6,544 +66,373 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>WorkTrack | Control horario inteligente</title>
+    {{-- SEO básico --}}
+    <title>{{ $title }}</title>
+    <meta name="description" content="{{ $description }}">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="{{ $canonical }}">
+    <meta name="theme-color" content="#635bff">
+    <meta name="application-name" content="{{ $siteName }}">
 
+    {{-- Open Graph / redes sociales --}}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ $siteName }}">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="{{ $title }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:url" content="{{ $canonical }}">
+    {{-- TODO: crea public/img/og-cover.png (1200x630) y descomenta estas líneas para previsualizaciones al compartir:
+    <meta property="og:image" content="{{ asset('img/og-cover.png') }}">
+    <meta name="twitter:image" content="{{ asset('img/og-cover.png') }}"> --}}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $title }}">
+    <meta name="twitter:description" content="{{ $description }}">
+
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="apple-touch-icon" href="{{ asset('favicon.svg') }}">
+
+    {{-- Rendimiento --}}
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="{{ asset('css/landing.css') }}" rel="stylesheet">
 
-    <style>
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background: #f8fafc;
-            color: #172033;
-        }
-
-        .navbar {
-            background: white;
-            padding: 18px 0;
-        }
-
-        .navbar-brand {
-            font-size: 25px;
-            font-weight: 800;
-            color: #635bff;
-        }
-
-        .nav-link {
-            color: #64748b;
-            font-weight: 500;
-        }
-
-        .btn-primary {
-            background: #635bff;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 10px;
-        }
-
-        .btn-primary:hover {
-            background: #5148e5;
-        }
-
-        .hero {
-            padding: 100px 0;
-            background: linear-gradient(135deg, #f1f0ff, #ffffff);
-        }
-
-        .hero h1 {
-            font-size: 55px;
-            font-weight: 800;
-            line-height: 1.15;
-        }
-
-        .hero h1 span {
-            color: #635bff;
-        }
-
-        .hero p {
-            color: #64748b;
-            font-size: 18px;
-            line-height: 1.8;
-        }
-
-        .timer-card {
-            background: white;
-            border-radius: 24px;
-            padding: 35px;
-            box-shadow: 0 20px 60px rgba(99, 91, 255, 0.12);
-            border: 1px solid #edf0f7;
-        }
-
-        .timer {
-            font-size: 48px;
-            font-weight: 800;
-            letter-spacing: 3px;
-            color: #172033;
-        }
-
-        .status {
-            background: #f1f0ff;
-            color: #635bff;
-            padding: 8px 15px;
-            border-radius: 30px;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .section {
-            padding: 80px 0;
-        }
-
-        .section-title {
-            font-size: 36px;
-            font-weight: 800;
-        }
-
-        .feature-card {
-            background: white;
-            padding: 30px;
-            border-radius: 18px;
-            border: 1px solid #edf0f7;
-            height: 100%;
-            transition: 0.3s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
-        }
-
-        .feature-icon {
-            width: 55px;
-            height: 55px;
-            background: #f1f0ff;
-            color: #635bff;
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 25px;
-            margin-bottom: 20px;
-        }
-
-        .feature-card p {
-            color: #64748b;
-        }
-
-        .cta {
-            background: #635bff;
-            color: white;
-            border-radius: 25px;
-            padding: 65px 30px;
-        }
-
-        .cta p {
-            color: #e0deff;
-        }
-
-        footer {
-            background: white;
-            padding: 30px 0;
-            color: #64748b;
-        }
-
-        @media (max-width: 768px) {
-            .hero {
-                padding: 65px 0;
-            }
-
-            .hero h1 {
-                font-size: 38px;
-            }
-
-            .timer {
-                font-size: 35px;
-            }
-
-            .section-title {
-                font-size: 29px;
-            }
-        }
-    </style>
+    {{-- Datos estructurados --}}
+    <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
 </head>
 
 <body>
 
-    <nav class="navbar navbar-expand-lg sticky-top border-bottom">
-        <div class="container">
-
-            <a class="navbar-brand" href="/">
-                <i class="bi bi-clock-history"></i>
-                WorkTrack
-            </a>
-
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="menu">
-
-                <ul class="navbar-nav mx-auto gap-lg-3">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#inicio">Inicio</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#funcionalidades">Funcionalidades</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#sobre">Sobre WorkTrack</a>
-                    </li>
-                </ul>
-
-                <div class="d-flex gap-2">
-                    <a href="/login" class="btn btn-outline-secondary rounded-3">
-                        Iniciar sesión
-                    </a>
-
-                    <a href="/registro" class="btn btn-primary">
-                        Crear cuenta
-                    </a>
-                </div>
-
-            </div>
-        </div>
-    </nav>
-
-
-    <section class="hero" id="inicio">
-
-        <div class="container">
-
-            <div class="row align-items-center g-5">
-
-                <div class="col-lg-6">
-
-                    <span class="status">
-                        <i class="bi bi-lightning-charge"></i>
-                        Control horario inteligente
-                    </span>
-
-                    <h1 class="mt-4">
-                        Gestiona tu jornada.
-                        <span>Controla tu tiempo.</span>
-                    </h1>
-
-                    <p class="mt-4">
-                        WorkTrack es una plataforma diseñada para empresas
-                        que quieren gestionar sus trabajadores, controlar
-                        los fichajes y organizar sus jornadas laborales
-                        de forma sencilla y eficiente.
-                    </p>
-
-                    <div class="d-flex flex-wrap gap-3 mt-4">
-                        <a href="/registro" class="btn btn-primary">
-                            Empieza ahora
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-
-                        <a href="#funcionalidades" class="btn btn-outline-dark rounded-3 px-4 py-3">
-                            Descubrir funcionalidades
-                        </a>
-                    </div>
-
-                    <div class="mt-4 text-secondary small">
-                        <i class="bi bi-shield-check text-primary"></i>
-                        Control horario · Gestión de trabajadores · Informes
-                    </div>
-
-                </div>
-
-
-                <div class="col-lg-6">
-
-                    <div class="timer-card">
-
-                        <div class="d-flex justify-content-between align-items-center mb-4">
-                            <div>
-                                <h5 class="fw-bold mb-1">Mi jornada</h5>
-                                <small class="text-secondary">Panel de trabajador</small>
-                            </div>
-
-                            <span class="status" id="estado">
-                                Jornada pendiente
-                            </span>
-                        </div>
-
-                        <div class="text-center py-4">
-
-                            <p class="text-secondary mb-2">
-                                Tiempo trabajado
-                            </p>
-
-                            <div class="timer" id="cronometro">
-                                00:00:00
-                            </div>
-
-                            <p class="text-secondary mt-2">
-                                <i class="bi bi-clock"></i>
-                                Cronómetro de jornada
-                            </p>
-
-                        </div>
-
-                        <div class="d-grid gap-2">
-
-                            <button class="btn btn-primary" id="btnEntrada">
-                                <i class="bi bi-play-circle"></i>
-                                Iniciar jornada
-                            </button>
-
-                            <button class="btn btn-outline-danger rounded-3" id="btnSalida" disabled>
-                                <i class="bi bi-stop-circle"></i>
-                                Finalizar jornada
-                            </button>
-
-                        </div>
-
-                        <div class="alert alert-light mt-4 mb-0 text-center small">
-                            Demo visual del sistema de fichaje
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <section class="section" id="sobre">
-
-        <div class="container text-center">
-
-            <span class="status">Una forma más sencilla de trabajar</span>
-
-            <h2 class="section-title mt-3">
-                Todo el control de tu empresa en un solo lugar
-            </h2>
-
-            <p class="text-secondary mt-3 mx-auto" style="max-width: 700px;">
-                WorkTrack centraliza la información laboral para que
-                empresas y trabajadores puedan consultar sus jornadas,
-                gestionar incidencias y mantener un control organizado
-                del tiempo de trabajo.
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <section class="section bg-white" id="funcionalidades">
-
-        <div class="container">
-
-            <div class="text-center mb-5">
-                <h2 class="section-title">
-                    Funcionalidades principales
-                </h2>
-
-                <p class="text-secondary">
-                    Herramientas diseñadas para mejorar la gestión diaria.
-                </p>
-            </div>
-
-            <div class="row g-4">
-
-                <div class="col-md-6 col-lg-4">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-clock"></i>
-                        </div>
-
-                        <h5 class="fw-bold">Control de fichajes</h5>
-
-                        <p>
-                            Registra entradas, salidas y pausas
-                            de forma organizada.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-people"></i>
-                        </div>
-
-                        <h5 class="fw-bold">Gestión de trabajadores</h5>
-
-                        <p>
-                            Administra empleados, perfiles y
-                            datos laborales desde el panel.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-calendar-check"></i>
-                        </div>
-
-                        <h5 class="fw-bold">Historial de jornadas</h5>
-
-                        <p>
-                            Consulta las jornadas registradas
-                            y revisa el tiempo trabajado.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-exclamation-circle"></i>
-                        </div>
-
-                        <h5 class="fw-bold">Gestión de incidencias</h5>
-
-                        <p>
-                            Comunica olvidos de fichaje y
-                            solicita correcciones justificadas.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-bar-chart"></i>
-                        </div>
-
-                        <h5 class="fw-bold">Informes y estadísticas</h5>
-
-                        <p>
-                            Visualiza resúmenes de actividad
-                            y datos de las jornadas laborales.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-building"></i>
-                        </div>
-
-                        <h5 class="fw-bold">Gestión empresarial</h5>
-
-                        <p>
-                            Organiza usuarios y trabajadores
-                            dentro de la empresa.
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <section class="section">
-
-        <div class="container">
-
-            <div class="cta text-center">
-
-                <h2 class="fw-bold">
-                    Tu tiempo merece una mejor gestión
-                </h2>
-
-                <p class="mt-3">
-                    Empieza a organizar las jornadas laborales
-                    con una plataforma sencilla y eficiente.
-                </p>
-
-                <a href="/registro" class="btn btn-light mt-3 px-4 py-3 rounded-3 fw-semibold">
-                    Crear mi cuenta
-                    <i class="bi bi-arrow-right"></i>
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+
+    {{-- ===================== CABECERA ===================== --}}
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg site-nav" aria-label="Navegación principal">
+            <div class="container">
+
+                <a class="brand" href="{{ url('/') }}" aria-label="WorkTrack, inicio">
+                    <i class="bi bi-clock-history" aria-hidden="true"></i> WorkTrack
                 </a>
 
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                    aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav mx-auto gap-lg-1">
+                        <li class="nav-item"><a class="nav-link" href="#funcionalidades">Funcionalidades</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#como-funciona">Cómo funciona</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#para-quien">Para quién</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
+                    </ul>
+
+                    <div class="d-flex flex-column flex-lg-row gap-2 mt-3 mt-lg-0">
+                        <a href="{{ route('login') }}" class="btn btn-outline-secondary">Iniciar sesión</a>
+                        <a href="{{ route('register') }}" class="btn btn-primary">Crear cuenta</a>
+                    </div>
+                </div>
             </div>
+        </nav>
+    </header>
 
-        </div>
+    <main id="contenido">
 
-    </section>
+        {{-- ===================== HERO ===================== --}}
+        <section class="hero" aria-labelledby="titulo-hero">
+            <div class="container">
+                <div class="row align-items-center g-5">
 
+                    <div class="col-lg-6">
+                        <span class="pill"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> Control horario inteligente</span>
 
-    <footer>
+                        <h1 class="mt-4" id="titulo-hero">
+                            Control horario y registro de jornada <span>simple y sin papeles</span>
+                        </h1>
 
-        <div class="container">
+                        <p class="lead mt-4">
+                            WorkTrack ayuda a las empresas a gestionar trabajadores, fichajes, horarios e incidencias
+                            desde un único panel, y permite a cada empleado fichar en un clic.
+                        </p>
 
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                        <div class="d-flex flex-wrap gap-3 mt-4">
+                            <a href="{{ route('register') }}" class="btn btn-primary btn-xl">
+                                Empieza ahora <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                            </a>
+                            <a href="#funcionalidades" class="btn btn-outline-dark btn-xl">Ver funcionalidades</a>
+                        </div>
 
-                <div class="fw-bold">
-                    <i class="bi bi-clock-history text-primary"></i>
-                    WorkTrack
+                        <ul class="trust">
+                            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Fichaje en un clic</li>
+                            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Informes automáticos</li>
+                            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Desde cualquier dispositivo</li>
+                        </ul>
+                    </div>
+
+                    {{-- Demo interactiva --}}
+                    <div class="col-lg-6">
+                        <div class="timer-card" role="region" aria-label="Demostración del fichaje">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <p class="fw-bold mb-0">Mi jornada</p>
+                                    <small class="text-muted-wt">Panel de trabajador</small>
+                                </div>
+                                <span class="pill"><span class="dot" id="punto"></span> <span id="estado">Jornada pendiente</span></span>
+                            </div>
+
+                            <div class="text-center py-4">
+                                <p class="text-muted-wt mb-1">Tiempo trabajado</p>
+                                <div class="timer" id="cronometro" role="timer" aria-live="off">00:00:00</div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="button" class="btn btn-primary btn-xl" id="btnEntrada">
+                                    <i class="bi bi-play-circle" aria-hidden="true"></i> Iniciar jornada
+                                </button>
+                                <button type="button" class="btn btn-outline-danger btn-xl" id="btnSalida" disabled>
+                                    <i class="bi bi-stop-circle" aria-hidden="true"></i> Finalizar jornada
+                                </button>
+                            </div>
+
+                            <div class="mt-4">
+                                <div class="mini-row"><span class="text-muted-wt">Entrada</span><strong id="horaEntrada">--:--</strong></div>
+                                <div class="mini-row"><span class="text-muted-wt">Salida</span><strong id="horaSalida">--:--</strong></div>
+                            </div>
+
+                            <p class="text-center text-muted-wt small mt-3 mb-0">Demo visual del sistema de fichaje</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        {{-- ===================== FUNCIONALIDADES ===================== --}}
+        <section class="section" id="funcionalidades" aria-labelledby="titulo-funcionalidades">
+            <div class="container">
+
+                <div class="text-center mb-5">
+                    <h2 class="section-title" id="titulo-funcionalidades">Todo lo que necesitas para controlar la jornada</h2>
+                    <p class="section-sub mt-3">Herramientas pensadas para empresas y trabajadores, sin complicaciones.</p>
                 </div>
 
-                <p class="mb-0 small">
-                    © 2026 WorkTrack. Gestión inteligente del tiempo.
-                </p>
+                <div class="row g-4">
+                    @php
+                        $features = [
+                            ['bi-clock', 'Control de fichajes', 'Registra entradas, salidas y pausas con un clic y consulta el tiempo trabajado en cada jornada.'],
+                            ['bi-people', 'Gestión de trabajadores', 'Administra plantilla, cargos, datos de contacto y estado de cada empleado desde un solo lugar.'],
+                            ['bi-calendar-week', 'Horarios y turnos', 'Define turnos de mañana, tarde o jornada partida y asígnalos a cada trabajador.'],
+                            ['bi-exclamation-circle', 'Gestión de incidencias', 'Los trabajadores comunican olvidos o errores y la empresa los aprueba o rechaza.'],
+                            ['bi-bar-chart-line', 'Informes de horas', 'Resúmenes mensuales con horas trabajadas frente a esperadas, listos para imprimir o guardar en PDF.'],
+                            ['bi-building', 'Multiempresa', 'Organiza varias empresas, usuarios y trabajadores dentro de la misma plataforma.'],
+                        ];
+                    @endphp
 
+                    @foreach ($features as [$icon, $name, $text])
+                        <div class="col-md-6 col-lg-4">
+                            <article class="feature-card">
+                                <div class="feature-icon"><i class="bi {{ $icon }}" aria-hidden="true"></i></div>
+                                <h3 class="h5 fw-bold">{{ $name }}</h3>
+                                <p>{{ $text }}</p>
+                            </article>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
+        {{-- ===================== CÓMO FUNCIONA ===================== --}}
+        <section class="section section-alt" id="como-funciona" aria-labelledby="titulo-pasos">
+            <div class="container">
+
+                <div class="text-center mb-5">
+                    <h2 class="section-title" id="titulo-pasos">Empieza a controlar la jornada en 3 pasos</h2>
+                    <p class="section-sub mt-3">Sin instalaciones ni hardware: solo necesitas un navegador.</p>
+                </div>
+
+                <ol class="row g-4 list-unstyled mb-0">
+                    <li class="col-md-4 text-center">
+                        <span class="step-number">1</span>
+                        <h3 class="h5 fw-bold">Crea tu cuenta</h3>
+                        <p class="text-muted-wt">Regístrate y da de alta tu empresa, tus horarios y a tus trabajadores.</p>
+                    </li>
+                    <li class="col-md-4 text-center">
+                        <span class="step-number">2</span>
+                        <h3 class="h5 fw-bold">Tus empleados fichan</h3>
+                        <p class="text-muted-wt">Cada trabajador registra su entrada, pausas y salida desde su panel.</p>
+                    </li>
+                    <li class="col-md-4 text-center">
+                        <span class="step-number">3</span>
+                        <h3 class="h5 fw-bold">Consulta los informes</h3>
+                        <p class="text-muted-wt">Revisa horas, incidencias y resúmenes mensuales cuando los necesites.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        {{-- ===================== PARA QUIÉN ===================== --}}
+        <section class="section" id="para-quien" aria-labelledby="titulo-audiencia">
+            <div class="container">
+
+                <div class="text-center mb-5">
+                    <h2 class="section-title" id="titulo-audiencia">Una herramienta para empresas y trabajadores</h2>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="audience-card">
+                            <div class="feature-icon"><i class="bi bi-briefcase" aria-hidden="true"></i></div>
+                            <h3 class="h4 fw-bold">Para la empresa</h3>
+                            <ul>
+                                <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Visión en tiempo real de quién está fichando</li>
+                                <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Control de horarios, turnos y plantilla</li>
+                                <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Informes mensuales listos para tu asesoría</li>
+                                <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Menos papeleo y menos errores</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="audience-card">
+                            <div class="feature-icon"><i class="bi bi-person-check" aria-hidden="true"></i></div>
+                            <h3 class="h4 fw-bold">Para el trabajador</h3>
+                            <ul>
+                                <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Fichaje rápido desde el móvil o el ordenador</li>
+                                <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Historial claro de todas sus jornadas</li>
+                                <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Solicitud de correcciones en pocos clics</li>
+                                <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Transparencia sobre sus horas trabajadas</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{-- ===================== FAQ ===================== --}}
+        <section class="section section-alt" id="preguntas-frecuentes" aria-labelledby="titulo-faq">
+            <div class="container" style="max-width: 820px;">
+
+                <div class="text-center mb-5">
+                    <h2 class="section-title" id="titulo-faq">Preguntas frecuentes</h2>
+                    <p class="section-sub mt-3">Resolvemos las dudas más habituales sobre el control horario.</p>
+                </div>
+
+                <div class="accordion" id="faq">
+                    @foreach ($faqs as $i => $faq)
+                        <div class="accordion-item">
+                            <h3 class="accordion-header" id="faq-h{{ $i }}">
+                                <button class="accordion-button {{ $i === 0 ? '' : 'collapsed' }}" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq-c{{ $i }}"
+                                    aria-expanded="{{ $i === 0 ? 'true' : 'false' }}" aria-controls="faq-c{{ $i }}">
+                                    {{ $faq['q'] }}
+                                </button>
+                            </h3>
+                            <div id="faq-c{{ $i }}" class="accordion-collapse collapse {{ $i === 0 ? 'show' : '' }}"
+                                aria-labelledby="faq-h{{ $i }}" data-bs-parent="#faq">
+                                <div class="accordion-body">{{ $faq['a'] }}</div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
+        {{-- ===================== CTA FINAL ===================== --}}
+        <section class="section" aria-labelledby="titulo-cta">
+            <div class="container">
+                <div class="cta text-center">
+                    <h2 class="fw-bold display-6" id="titulo-cta">Tu tiempo merece una mejor gestión</h2>
+                    <p class="mt-3 mb-4 mx-auto" style="max-width: 560px;">
+                        Organiza las jornadas de tu equipo con una plataforma sencilla, clara y eficiente.
+                    </p>
+                    <a href="{{ route('register') }}" class="btn btn-light btn-xl text-primary">
+                        Crear mi cuenta <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    {{-- ===================== FOOTER ===================== --}}
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <a class="brand" href="{{ url('/') }}"><i class="bi bi-clock-history" aria-hidden="true"></i> WorkTrack</a>
+                    <p class="mt-3 mb-0" style="max-width: 360px;">
+                        Plataforma de control horario y registro de jornada para empresas y trabajadores.
+                    </p>
+                </div>
+
+                <nav class="col-6 col-lg-3" aria-label="Producto">
+                    <h2>Producto</h2>
+                    <ul>
+                        <li><a href="#funcionalidades">Funcionalidades</a></li>
+                        <li><a href="#como-funciona">Cómo funciona</a></li>
+                        <li><a href="#para-quien">Para quién</a></li>
+                        <li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="col-6 col-lg-4" aria-label="Cuenta">
+                    <h2>Tu cuenta</h2>
+                    <ul>
+                        <li><a href="{{ route('login') }}">Iniciar sesión</a></li>
+                        <li><a href="{{ route('register') }}">Crear cuenta</a></li>
+                    </ul>
+                </nav>
             </div>
 
+            <hr class="border-secondary my-4">
+            <p class="small mb-0 text-center">&copy; {{ date('Y') }} WorkTrack. Gestión inteligente del tiempo.</p>
         </div>
-
     </footer>
 
-
-    <script>
-        const cronometro = document.getElementById('cronometro');
-        const estado = document.getElementById('estado');
-        const btnEntrada = document.getElementById('btnEntrada');
-        const btnSalida = document.getElementById('btnSalida');
-
-        let intervalo = null;
-        let inicio = null;
-
-        function mostrarTiempo() {
-            const tiempo = Math.floor((Date.now() - inicio) / 1000);
-
-            const horas = Math.floor(tiempo / 3600);
-            const minutos = Math.floor((tiempo % 3600) / 60);
-            const segundos = tiempo % 60;
-
-            cronometro.textContent =
-                String(horas).padStart(2, '0') + ':' +
-                String(minutos).padStart(2, '0') + ':' +
-                String(segundos).padStart(2, '0');
-        }
-
-        btnEntrada.addEventListener('click', function () {
-            inicio = Date.now();
-
-            estado.textContent = 'Jornada activa';
-            btnEntrada.disabled = true;
-            btnSalida.disabled = false;
-
-            intervalo = setInterval(mostrarTiempo, 1000);
-        });
-
-        btnSalida.addEventListener('click', function () {
-            clearInterval(intervalo);
-
-            estado.textContent = 'Jornada finalizada';
-            btnEntrada.disabled = false;
-            btnSalida.disabled = true;
-        });
-    </script>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        /* Demo del cronómetro */
+        (function () {
+            const cronometro = document.getElementById('cronometro');
+            const estado = document.getElementById('estado');
+            const punto = document.getElementById('punto');
+            const btnEntrada = document.getElementById('btnEntrada');
+            const btnSalida = document.getElementById('btnSalida');
+            const horaEntrada = document.getElementById('horaEntrada');
+            const horaSalida = document.getElementById('horaSalida');
 
+            let intervalo = null;
+            let inicio = 0;
+
+            const dos = (n) => String(n).padStart(2, '0');
+            const hhmm = (d) => dos(d.getHours()) + ':' + dos(d.getMinutes());
+
+            function mostrarTiempo() {
+                const t = Math.floor((Date.now() - inicio) / 1000);
+                cronometro.textContent = dos(Math.floor(t / 3600)) + ':' + dos(Math.floor((t % 3600) / 60)) + ':' + dos(t % 60);
+            }
+
+            btnEntrada.addEventListener('click', function () {
+                inicio = Date.now();
+                cronometro.textContent = '00:00:00';
+                horaEntrada.textContent = hhmm(new Date());
+                horaSalida.textContent = '--:--';
+                estado.textContent = 'Jornada activa';
+                punto.classList.add('on');
+                btnEntrada.disabled = true;
+                btnSalida.disabled = false;
+                intervalo = setInterval(mostrarTiempo, 1000);
+            });
+
+            btnSalida.addEventListener('click', function () {
+                clearInterval(intervalo);
+                horaSalida.textContent = hhmm(new Date());
+                estado.textContent = 'Jornada finalizada';
+                punto.classList.remove('on');
+                btnEntrada.disabled = false;
+                btnSalida.disabled = true;
+            });
+        })();
+    </script>
 </body>
+
 </html>
