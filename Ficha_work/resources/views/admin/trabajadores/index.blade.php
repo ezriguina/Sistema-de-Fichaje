@@ -9,7 +9,7 @@
             <h1>Trabajadores</h1>
             <p>Administra la plantilla, sus datos y horarios.</p>
         </div>
-        <a href="{{ route('admin.trabajadores.create') }}" class="btn btn-primary">
+        <a href="{{ route('admin.trabajadores.create') }}" class="btn btn-green">
             <i class="bi bi-plus-lg"></i> Nuevo trabajador
         </a>
     </div>

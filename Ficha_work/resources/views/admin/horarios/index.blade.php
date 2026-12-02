@@ -9,7 +9,7 @@
             <h1>Horarios</h1>
             <p>Define las jornadas que se asignan a los trabajadores.</p>
         </div>
-        <a href="{{ route('admin.horarios.create') }}" class="btn btn-primary">
+        <a href="{{ route('admin.horarios.create') }}" class="btn btn-green">
             <i class="bi bi-plus-lg"></i> Nuevo horario
         </a>
     </div>

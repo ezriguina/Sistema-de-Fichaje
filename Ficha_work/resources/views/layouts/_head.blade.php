@@ -14,7 +14,7 @@
 
 {{-- Las zonas privadas no deben indexarse --}}
 <meta name="robots" content="{{ $robots ?? 'noindex, nofollow' }}">
-<meta name="theme-color" content="#635bff">
+<meta name="theme-color" content="#ff5a14">
 <meta name="application-name" content="WorkTrack">
 <link rel="canonical" href="{{ url()->current() }}">
 

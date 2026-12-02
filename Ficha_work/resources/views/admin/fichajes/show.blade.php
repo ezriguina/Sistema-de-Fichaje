@@ -15,7 +15,7 @@
             <h1>Fichaje de {{ $fichaje->trabajador }}</h1>
             <p>{{ $fichaje->fecha }} · {{ $fichaje->empresa }}</p>
         </div>
-        <a href="{{ route('admin.fichajes.index') }}" class="btn btn-light border">Volver</a>
+        <a href="{{ route('admin.fichajes.index') }}" class="btn btn-gray">Volver</a>
     </div>
 
     <div class="row g-3">

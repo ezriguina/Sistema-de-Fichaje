@@ -15,8 +15,8 @@
             <h1>{{ $empresa->nombre }}</h1>
         </div>
         <div class="d-flex gap-2">
-            <a href="{{ route('admin.empresas.edit', $empresa->id) }}" class="btn btn-primary"><i class="bi bi-pencil"></i> Editar</a>
-            <a href="{{ route('admin.empresas.index') }}" class="btn btn-light border">Volver</a>
+            <a href="{{ route('admin.empresas.edit', $empresa->id) }}" class="btn btn-blue"><i class="bi bi-pencil"></i> Editar</a>
+            <a href="{{ route('admin.empresas.index') }}" class="btn btn-gray">Volver</a>
         </div>
     </div>
 

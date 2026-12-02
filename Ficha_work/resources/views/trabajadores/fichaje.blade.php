@@ -27,13 +27,15 @@
         <div class="col-lg-7">
             <div class="wt-card clock-card h-100">
 
-                <div class="d-flex justify-content-center align-items-center gap-2 mb-3">
+                <span class="clock-badge" aria-hidden="true"><i class="bi bi-clock"></i></span>
+
+                <p class="clock-date mb-1" id="fechaActual"></p>
+                <div class="clock-time" id="reloj" aria-live="off">00:00:00</div>
+
+                <div class="d-flex justify-content-center align-items-center gap-2 my-4">
                     <span class="clock-ring {{ $claseAnillo }}"></span>
                     <span class="badge-soft {{ $claseEstado }}">{{ $textoEstado }}</span>
                 </div>
-
-                <div class="clock-time" id="reloj" aria-live="off">00:00:00</div>
-                <p class="text-muted mt-2 mb-4" id="fechaActual"></p>
 
                 <div class="row g-2 justify-content-center">
                     @if ($estado === 'sin_iniciar')

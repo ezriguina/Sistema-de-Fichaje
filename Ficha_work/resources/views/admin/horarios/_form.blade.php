@@ -54,6 +54,6 @@
 </div>
 
 <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
-    <a href="{{ route('admin.horarios.index') }}" class="btn btn-light border">Cancelar</a>
+    <a href="{{ route('admin.horarios.index') }}" class="btn btn-gray">Cancelar</a>
     <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Guardar horario</button>
 </div>

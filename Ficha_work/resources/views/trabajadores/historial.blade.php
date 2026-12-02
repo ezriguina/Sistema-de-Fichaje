@@ -28,7 +28,7 @@
                     </select>
                 </div>
                 <div class="col-md-2 d-grid">
-                    <button type="submit" class="btn btn-primary"><i class="bi bi-funnel"></i> Filtrar</button>
+                    <button type="submit" class="btn btn-gray"><i class="bi bi-funnel"></i> Filtrar</button>
                 </div>
             </div>
         </form>
@@ -45,8 +45,8 @@
                     @forelse ($fichajes as $fichaje)
                         <tr>
                             <td><span class="fw-semibold">{{ $fichaje->fecha }}</span> <small class="text-muted d-block">{{ $fichaje->dia }}</small></td>
-                            <td>{{ $fichaje->entrada }}</td>
-                            <td>{{ $fichaje->salida }}</td>
+                            <td class="t-in">{{ $fichaje->entrada }}</td>
+                            <td class="t-out">{{ $fichaje->salida }}</td>
                             <td>{{ $fichaje->pausa }}</td>
                             <td class="fw-semibold">{{ $fichaje->total }}</td>
                             <td>@include('componentes.badge', ['status' => $fichaje->estado])</td>

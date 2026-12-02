@@ -9,7 +9,7 @@
             <h1>Usuarios</h1>
             <p>Cuentas con acceso a la plataforma.</p>
         </div>
-        <a href="{{ route('admin.usuarios.create') }}" class="btn btn-primary">
+        <a href="{{ route('admin.usuarios.create') }}" class="btn btn-green">
             <i class="bi bi-plus-lg"></i> Nuevo usuario
         </a>
     </div>

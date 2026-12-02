@@ -17,7 +17,7 @@
         </div>
         <div class="d-flex gap-2 no-print">
             <button type="button" class="btn btn-primary" onclick="window.print()"><i class="bi bi-printer"></i> Imprimir / PDF</button>
-            <a href="{{ route('admin.informes.index') }}" class="btn btn-light border">Volver</a>
+            <a href="{{ route('admin.informes.index') }}" class="btn btn-gray">Volver</a>
         </div>
     </div>
 
@@ -48,8 +48,8 @@
                         <tr>
                             <td>{{ $fichaje->fecha }}</td>
                             <td>{{ $fichaje->dia }}</td>
-                            <td>{{ $fichaje->entrada }}</td>
-                            <td>{{ $fichaje->salida }}</td>
+                            <td class="t-in">{{ $fichaje->entrada }}</td>
+                            <td class="t-out">{{ $fichaje->salida }}</td>
                             <td>{{ $fichaje->pausa }}</td>
                             <td class="fw-semibold">{{ $fichaje->total }}</td>
                             <td>@include('componentes.badge', ['status' => $fichaje->estado])</td>
@@ -58,6 +58,19 @@
                         <tr><td colspan="7"><div class="empty-state"><i class="bi bi-calendar"></i><p class="mb-0 mt-2">Sin jornadas en este periodo.</p></div></td></tr>
                     @endforelse
                 </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="5">Total del periodo</td>
+                        <td colspan="2">
+                            <div class="d-flex align-items-center justify-content-between gap-3">
+                                <span>{{ $informe->horas }} horas</span>
+                                <button type="button" class="btn btn-primary btn-sm no-print" onclick="window.print()">
+                                    <i class="bi bi-download"></i> Exportar
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tfoot>
             </table>
         </div>
     </div>

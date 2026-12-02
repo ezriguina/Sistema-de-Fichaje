@@ -9,7 +9,7 @@
             <h1>Empresas</h1>
             <p>Gestiona las empresas registradas en la plataforma.</p>
         </div>
-        <a href="{{ route('admin.empresas.create') }}" class="btn btn-primary">
+        <a href="{{ route('admin.empresas.create') }}" class="btn btn-green">
             <i class="bi bi-plus-lg"></i> Nueva empresa
         </a>
     </div>

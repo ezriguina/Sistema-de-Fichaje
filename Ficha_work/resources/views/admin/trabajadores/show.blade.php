@@ -15,8 +15,8 @@
             <h1>{{ $trabajador->nombre }}</h1>
         </div>
         <div class="d-flex gap-2">
-            <a href="{{ route('admin.trabajadores.edit', $trabajador->id) }}" class="btn btn-primary"><i class="bi bi-pencil"></i> Editar</a>
-            <a href="{{ route('admin.trabajadores.index') }}" class="btn btn-light border">Volver</a>
+            <a href="{{ route('admin.trabajadores.edit', $trabajador->id) }}" class="btn btn-blue"><i class="bi bi-pencil"></i> Editar</a>
+            <a href="{{ route('admin.trabajadores.index') }}" class="btn btn-gray">Volver</a>
         </div>
     </div>
 
@@ -66,8 +66,8 @@
                             @forelse ($fichajes as $fichaje)
                                 <tr>
                                     <td>{{ $fichaje->fecha }}</td>
-                                    <td>{{ $fichaje->entrada }}</td>
-                                    <td>{{ $fichaje->salida }}</td>
+                                    <td class="t-in">{{ $fichaje->entrada }}</td>
+                                    <td class="t-out">{{ $fichaje->salida }}</td>
                                     <td>{{ $fichaje->total }}</td>
                                     <td>@include('componentes.badge', ['status' => $fichaje->estado])</td>
                                 </tr>

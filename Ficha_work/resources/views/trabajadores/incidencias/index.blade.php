@@ -9,7 +9,7 @@
             <h1>Mis incidencias</h1>
             <p>Solicitudes de corrección de tus fichajes.</p>
         </div>
-        <a href="{{ route('trabajador.incidencias.create') }}" class="btn btn-primary">
+        <a href="{{ route('trabajador.incidencias.create') }}" class="btn btn-green">
             <i class="bi bi-plus-lg"></i> Nueva incidencia
         </a>
     </div>

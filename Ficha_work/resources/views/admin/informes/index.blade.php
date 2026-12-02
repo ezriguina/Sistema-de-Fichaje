@@ -27,7 +27,7 @@
                     </div>
                 </div>
                 <div class="col-md-2 d-grid">
-                    <button type="submit" class="btn btn-primary"><i class="bi bi-funnel"></i> Filtrar</button>
+                    <button type="submit" class="btn btn-gray"><i class="bi bi-funnel"></i> Filtrar</button>
                 </div>
             </div>
         </form>

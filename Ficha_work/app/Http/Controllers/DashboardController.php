@@ -14,6 +14,8 @@ class DashboardController extends Controller
             'stats' => [
                 'trabajadores' => 142,
                 'fichando_ahora' => 87,
+                'fuera' => 55,
+                'ausencias' => ['pendientes' => 10, 'hoy' => 5, 'semana' => 10],
                 'incidencias' => 6,
                 'empresas' => 4,
             ],
@@ -30,6 +32,8 @@ class DashboardController extends Controller
             'resumen' => [
                 'horas_hoy' => '04:12',
                 'horas_semana' => '31:40',
+                'semana_objetivo' => 40,   // horas semanales del contrato
+                'semana_porcentaje' => 79, // 31h40 de 40h
                 'horas_mes' => '128:05',
                 'incidencias_pendientes' => 1,
             ],

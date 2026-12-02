@@ -9,7 +9,7 @@
             <h1>Panel de control</h1>
             <p>Resumen de la actividad de hoy.</p>
         </div>
-        <a href="{{ route('admin.trabajadores.create') }}" class="btn btn-primary">
+        <a href="{{ route('admin.trabajadores.create') }}" class="btn btn-green">
             <i class="bi bi-plus-lg"></i> Nuevo trabajador
         </a>
     </div>
@@ -86,8 +86,8 @@
                                         </div>
                                     </td>
                                     <td>{{ $fichaje->fecha }}</td>
-                                    <td>{{ $fichaje->entrada }}</td>
-                                    <td>{{ $fichaje->salida }}</td>
+                                    <td class="t-in">{{ $fichaje->entrada }}</td>
+                                    <td class="t-out">{{ $fichaje->salida }}</td>
                                     <td>@include('componentes.badge', ['status' => $fichaje->estado])</td>
                                 </tr>
                             @empty
@@ -103,9 +103,38 @@
             </div>
         </div>
 
-        {{-- Accesos rapidos --}}
-        <div class="col-xl-4">
-            <div class="wt-card h-100">
+        {{-- Quien esta dentro + ausencias + accesos rapidos --}}
+        <div class="col-xl-4 d-flex flex-column gap-3">
+
+            <div class="wt-card">
+                <div class="wt-card-header"><h2>Quién está dentro</h2></div>
+                <div class="wt-card-body">
+                    <div class="whos-in">
+                        <div class="whos-in-item">
+                            <span class="dot-in" aria-hidden="true"></span>
+                            <div><div class="num">{{ $stats['fichando_ahora'] }}</div><small class="text-muted">Dentro</small></div>
+                        </div>
+                        <div class="whos-in-item">
+                            <span class="dot-out" aria-hidden="true"></span>
+                            <div><div class="num">{{ $stats['fuera'] }}</div><small class="text-muted">Fuera</small></div>
+                        </div>
+                    </div>
+                    <a href="{{ route('admin.fichajes.index') }}" class="btn btn-sm btn-outline-primary mt-3">Ver fichajes</a>
+                </div>
+            </div>
+
+            <div class="wt-card">
+                <div class="wt-card-header"><h2>Ausencias</h2></div>
+                <div class="wt-card-body">
+                    <div class="row g-2 text-center">
+                        <div class="col-4"><div class="tile tile-orange"><div class="tile-value">{{ $stats['ausencias']['pendientes'] }}</div><div class="tile-label">Pendientes</div></div></div>
+                        <div class="col-4"><div class="tile tile-red"><div class="tile-value">{{ $stats['ausencias']['hoy'] }}</div><div class="tile-label">Hoy</div></div></div>
+                        <div class="col-4"><div class="tile tile-blue"><div class="tile-value">{{ $stats['ausencias']['semana'] }}</div><div class="tile-label">Esta semana</div></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wt-card flex-grow-1">
                 <div class="wt-card-header"><h2>Accesos rápidos</h2></div>
                 <div class="wt-card-body d-grid gap-2">
                     <a href="{{ route('admin.empresas.create') }}" class="btn btn-light text-start border">

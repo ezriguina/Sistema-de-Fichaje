@@ -44,8 +44,8 @@
                             @forelse ($ultimosFichajes as $fichaje)
                                 <tr>
                                     <td><span class="fw-semibold">{{ $fichaje->fecha }}</span> <small class="text-muted d-block">{{ $fichaje->dia }}</small></td>
-                                    <td>{{ $fichaje->entrada }}</td>
-                                    <td>{{ $fichaje->salida }}</td>
+                                    <td class="t-in">{{ $fichaje->entrada }}</td>
+                                    <td class="t-out">{{ $fichaje->salida }}</td>
                                     <td class="fw-semibold">{{ $fichaje->total }}</td>
                                     <td>@include('componentes.badge', ['status' => $fichaje->estado])</td>
                                 </tr>
@@ -59,6 +59,19 @@
         </div>
 
         <div class="col-xl-4">
+            <div class="wt-card mb-3">
+                <div class="wt-card-header"><h2>Horas de la semana</h2></div>
+                <div class="wt-card-body">
+                    <div class="donut" style="--p: {{ $resumen['semana_porcentaje'] }}" role="img"
+                        aria-label="{{ $resumen['horas_semana'] }} trabajadas de {{ $resumen['semana_objetivo'] }} horas">
+                        <div>
+                            <div class="donut-value">{{ $resumen['semana_porcentaje'] }}%</div>
+                            <div class="donut-label">{{ $resumen['horas_semana'] }} / {{ $resumen['semana_objetivo'] }} h</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="wt-card mb-3">
                 <div class="wt-card-header"><h2>Mi horario</h2></div>
                 <div class="wt-card-body">

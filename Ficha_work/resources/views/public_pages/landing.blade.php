@@ -71,7 +71,7 @@
     <meta name="description" content="{{ $description }}">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="{{ $canonical }}">
-    <meta name="theme-color" content="#635bff">
+    <meta name="theme-color" content="#ff5a14">
     <meta name="application-name" content="{{ $siteName }}">
 
     {{-- Open Graph / redes sociales --}}
@@ -143,7 +143,7 @@
             <div class="container">
                 <div class="row align-items-center g-5">
 
-                    <div class="col-lg-6">
+                    <div class="col-lg-5">
                         <span class="pill"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> Control horario inteligente</span>
 
                         <h1 class="mt-4" id="titulo-hero">
@@ -169,37 +169,74 @@
                         </ul>
                     </div>
 
-                    {{-- Demo interactiva --}}
-                    <div class="col-lg-6">
-                        <div class="timer-card" role="region" aria-label="Demostración del fichaje">
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <div>
-                                    <p class="fw-bold mb-0">Mi jornada</p>
-                                    <small class="text-muted-wt">Panel de trabajador</small>
+                                        {{-- Composición de dispositivos (decorativa, salvo la tableta que es una demo) --}}
+                    <div class="col-lg-7">
+                        <div class="device-stack">
+
+                            {{-- Navegador: hojas de horas --}}
+                            <div class="device browser" aria-hidden="true">
+                                <div class="browser-bar">
+                                    <span class="b-dot" style="background:#ff5a14"></span>
+                                    <span class="b-dot" style="background:#1496ff"></span>
+                                    <span class="b-dot" style="background:#22b24c"></span>
+                                    <span class="browser-url">worktrack.app/admin/fichajes</span>
                                 </div>
-                                <span class="pill"><span class="dot" id="punto"></span> <span id="estado">Jornada pendiente</span></span>
+                                <div class="browser-body">
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                                        <strong class="fs-5 me-1">Hojas de horas</strong>
+                                        <span class="pill-btn blue">Archivar</span>
+                                        <span class="pill-btn green">Añadir día</span>
+                                        <span class="pill-btn orange">Exportar</span>
+                                        <span class="pill-btn gray">Filtrar</span>
+                                    </div>
+                                    <table class="mock-table">
+                                        <thead><tr><th>Empleado</th><th>Día</th><th>Total</th><th class="in">Entrada</th><th class="out">Salida</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Soler, Marta</td><td>Lun</td><td>8 h</td><td class="in">08:15</td><td class="out">16:15</td></tr>
+                                            <tr><td>Navarro, Pablo</td><td>Mar</td><td>8 h</td><td class="in">09:00</td><td class="out">17:00</td></tr>
+                                            <tr><td>Torres, Ana</td><td>Mié</td><td>8 h</td><td class="in">09:00</td><td class="out">17:00</td></tr>
+                                            <tr><td>Pérez, Javier</td><td>Jue</td><td>8 h</td><td class="in">09:00</td><td class="out">17:00</td></tr>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr><td colspan="2">Total</td><td colspan="3"><span>32 horas</span> <span class="pill-btn orange ms-2">Enviar a nómina</span></td></tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
                             </div>
 
-                            <div class="text-center py-4">
-                                <p class="text-muted-wt mb-1">Tiempo trabajado</p>
-                                <div class="timer" id="cronometro" role="timer" aria-live="off">00:00:00</div>
+                            {{-- Tableta: fichaje (demo interactiva) --}}
+                            <div class="device tablet" role="region" aria-label="Demostración de fichaje">
+                                <div class="text-center">
+                                    <span class="clock-badge" aria-hidden="true"><i class="bi bi-clock"></i></span>
+                                    <p class="tablet-date mb-0" id="fechaDemo"></p>
+                                    <p class="tablet-time" id="horaDemo" role="timer" aria-live="off">--:--</p>
+                                    <p class="fw-bold fs-5 mb-2">Número de empleado</p>
+                                    <div class="tablet-input" aria-hidden="true">041</div>
+                                    <button type="button" class="btn btn-primary btn-xl w-100 mt-3" id="btnFichar">Fichar entrada</button>
+                                    <p class="small text-muted-wt mt-2 mb-0" id="mensajeDemo" role="status">Demo interactiva</p>
+                                </div>
                             </div>
 
-                            <div class="d-grid gap-2">
-                                <button type="button" class="btn btn-primary btn-xl" id="btnEntrada">
-                                    <i class="bi bi-play-circle" aria-hidden="true"></i> Iniciar jornada
-                                </button>
-                                <button type="button" class="btn btn-outline-danger btn-xl" id="btnSalida" disabled>
-                                    <i class="bi bi-stop-circle" aria-hidden="true"></i> Finalizar jornada
-                                </button>
+                            {{-- Móvil: resumen --}}
+                            <div class="device phone" aria-hidden="true">
+                                <div class="phone-notch"></div>
+                                <p class="small fw-bold mb-1">Horas trabajadas</p>
+                                <div class="donut" style="--p: 80; --size: 110px;">
+                                    <div><div class="donut-value" style="font-size:1.6rem">80</div><div class="donut-label">total</div></div>
+                                </div>
+                                <p class="small fw-bold mt-3 mb-1">Quién está dentro</p>
+                                <div class="d-flex gap-3 small">
+                                    <span><span class="dot-in"></span> 18 dentro</span>
+                                    <span><span class="dot-out"></span> 5 fuera</span>
+                                </div>
+                                <p class="small fw-bold mt-3 mb-1">Ausencias</p>
+                                <div class="row g-1 text-center">
+                                    <div class="col-4"><div class="tile tile-orange py-2"><div class="fw-bold">10</div><div style="font-size:.6rem">Pend.</div></div></div>
+                                    <div class="col-4"><div class="tile tile-red py-2"><div class="fw-bold">5</div><div style="font-size:.6rem">Hoy</div></div></div>
+                                    <div class="col-4"><div class="tile tile-blue py-2"><div class="fw-bold">10</div><div style="font-size:.6rem">Sem.</div></div></div>
+                                </div>
                             </div>
 
-                            <div class="mt-4">
-                                <div class="mini-row"><span class="text-muted-wt">Entrada</span><strong id="horaEntrada">--:--</strong></div>
-                                <div class="mini-row"><span class="text-muted-wt">Salida</span><strong id="horaSalida">--:--</strong></div>
-                            </div>
-
-                            <p class="text-center text-muted-wt small mt-3 mb-0">Demo visual del sistema de fichaje</p>
                         </div>
                     </div>
 
@@ -390,46 +427,32 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        /* Demo del cronómetro */
+        /* Demo de la tableta: hora en vivo y fichaje de entrada / salida */
         (function () {
-            const cronometro = document.getElementById('cronometro');
-            const estado = document.getElementById('estado');
-            const punto = document.getElementById('punto');
-            const btnEntrada = document.getElementById('btnEntrada');
-            const btnSalida = document.getElementById('btnSalida');
-            const horaEntrada = document.getElementById('horaEntrada');
-            const horaSalida = document.getElementById('horaSalida');
-
-            let intervalo = null;
-            let inicio = 0;
+            const hora = document.getElementById('horaDemo');
+            const fecha = document.getElementById('fechaDemo');
+            const boton = document.getElementById('btnFichar');
+            const mensaje = document.getElementById('mensajeDemo');
+            let dentro = false;
 
             const dos = (n) => String(n).padStart(2, '0');
-            const hhmm = (d) => dos(d.getHours()) + ':' + dos(d.getMinutes());
 
-            function mostrarTiempo() {
-                const t = Math.floor((Date.now() - inicio) / 1000);
-                cronometro.textContent = dos(Math.floor(t / 3600)) + ':' + dos(Math.floor((t % 3600) / 60)) + ':' + dos(t % 60);
+            function reloj() {
+                const d = new Date();
+                hora.textContent = dos(d.getHours()) + ':' + dos(d.getMinutes()) + ':' + dos(d.getSeconds());
+                fecha.textContent = d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase();
             }
+            reloj();
+            setInterval(reloj, 1000);
 
-            btnEntrada.addEventListener('click', function () {
-                inicio = Date.now();
-                cronometro.textContent = '00:00:00';
-                horaEntrada.textContent = hhmm(new Date());
-                horaSalida.textContent = '--:--';
-                estado.textContent = 'Jornada activa';
-                punto.classList.add('on');
-                btnEntrada.disabled = true;
-                btnSalida.disabled = false;
-                intervalo = setInterval(mostrarTiempo, 1000);
-            });
-
-            btnSalida.addEventListener('click', function () {
-                clearInterval(intervalo);
-                horaSalida.textContent = hhmm(new Date());
-                estado.textContent = 'Jornada finalizada';
-                punto.classList.remove('on');
-                btnEntrada.disabled = false;
-                btnSalida.disabled = true;
+            boton.addEventListener('click', function () {
+                const d = new Date();
+                const hhmm = dos(d.getHours()) + ':' + dos(d.getMinutes());
+                dentro = !dentro;
+                boton.textContent = dentro ? 'Fichar salida' : 'Fichar entrada';
+                boton.classList.toggle('btn-primary', !dentro);
+                boton.classList.toggle('btn-red', dentro);
+                mensaje.textContent = (dentro ? 'Entrada registrada a las ' : 'Salida registrada a las ') + hhmm;
             });
         })();
     </script>

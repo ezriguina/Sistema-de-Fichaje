@@ -7,7 +7,7 @@
     <h1 class="fw-bold mb-1">Crea tu cuenta</h1>
     <p class="text-muted mb-4">Empieza a gestionar las jornadas de tu empresa en minutos.</p>
 
-    <form method="POST" action="{{ route('register.store') }}" novalidate>
+    <form method="POST" action="{{ route('register.store') }}" enctype="multipart/form-data" novalidate>
         @csrf
 
         <div class="mb-3">
@@ -36,6 +36,14 @@
             </div>
         </div>
 
+        {{-- Foto del empleado: arrastrar y soltar (quita 'required' => true si quieres que sea opcional) --}}
+        @include('componentes.dropzone', [
+            'name' => 'foto_perfil',
+            'label' => 'Foto de empleado',
+            'required' => true,
+            'maxMb' => 2,
+        ])
+
         <div class="row g-3 mb-3">
             <div class="col-sm-6">
                 <label for="password" class="form-label">Contraseña</label>
@@ -43,7 +51,7 @@
                     <i class="bi bi-lock"></i>
                     <input type="password" id="password" name="password"
                         class="form-control @error('password') is-invalid @enderror"
-                        placeholder="Mínimo 8 caracteres" autocomplete="new-password" required>
+                        placeholder="Mín. 8 caracteres" autocomplete="new-password" required>
                     @error('password')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
@@ -55,7 +63,7 @@
                 <div class="input-icon">
                     <i class="bi bi-lock-fill"></i>
                     <input type="password" id="password_confirmation" name="password_confirmation"
-                        class="form-control" placeholder="Repite la contraseña" autocomplete="new-password" required>
+                        class="form-control" placeholder="Repítela" autocomplete="new-password" required>
                 </div>
             </div>
         </div>
