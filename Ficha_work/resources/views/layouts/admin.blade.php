@@ -2,7 +2,7 @@
 <html lang="es">
 
 <head>
-    @include('layouts._head', ['titleSuffix' => 'WorkTrack Admin'])
+    @include('layouts._head', ['titleSuffix' => 'Trackify Admin'])
 </head>
 
 <body>

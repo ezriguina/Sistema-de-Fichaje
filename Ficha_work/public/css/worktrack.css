@@ -1,5 +1,5 @@
 /* ==========================================================================
-   WorkTrack - estilos compartidos (auth, admin y panel del trabajador)
+   Trackify - estilos compartidos (auth, admin y panel del trabajador)
    Se carga con: <link href="{{ asset('css/worktrack.css') }}" rel="stylesheet">
    ========================================================================== */
 
@@ -735,3 +735,9 @@ body { background: var(--wt-bg); }
 .dropzone-error { color: var(--wt-red); font-size: .85rem; font-weight: 600; margin-top: .35rem; }
 .dropzone-error:empty { display: none; }
 .dropzone-prompt[hidden] { display: none; }
+
+/* ---------- Logo (componentes/logo.blade.php) ---------- */
+.brand-logo { display: inline-flex; align-items: center; gap: .5em; line-height: 1; }
+.brand-logo img { display: block; flex-shrink: 0; }
+.brand-logo-text { font-weight: 900; letter-spacing: .02em; color: #0b0b0b; }
+.brand-logo--light .brand-logo-text { color: #fff; }

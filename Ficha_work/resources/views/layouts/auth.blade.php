@@ -3,7 +3,7 @@
 
 <head>
     {{-- Login y registro: sin valor SEO propio, pero los enlaces se siguen (follow) --}}
-    @include('layouts._head', ['titleSuffix' => 'WorkTrack', 'robots' => 'noindex, follow'])
+    @include('layouts._head', ['titleSuffix' => 'Trackify', 'robots' => 'noindex, follow'])
 </head>
 
 <body>
@@ -13,9 +13,9 @@
     <div class="auth-wrapper">
 
         {{-- Panel izquierdo: marca (decorativo) --}}
-        <aside class="auth-brand-panel" aria-label="Presentación de WorkTrack">
-            <a href="{{ url('/') }}" class="brand" aria-label="WorkTrack, ir al inicio">
-                <i class="bi bi-clock-history" aria-hidden="true"></i> WorkTrack
+        <aside class="auth-brand-panel" aria-label="Presentación de Trackify">
+            <a href="{{ url('/') }}" class="brand" aria-label="Trackify, ir al inicio">
+                @include('componentes.logo', ['variant' => 'light', 'height' => 40])
             </a>
 
             <div>
@@ -27,7 +27,7 @@
                 </ul>
             </div>
 
-            <small class="opacity-75">&copy; {{ date('Y') }} WorkTrack. Gestión inteligente del tiempo.</small>
+            <small class="opacity-75">&copy; {{ date('Y') }} Trackify. Gestión inteligente del tiempo.</small>
         </aside>
 
         {{-- Panel derecho: formulario --}}
@@ -36,7 +36,7 @@
 
                 {{-- Logo visible solo en movil (el panel de marca se oculta) --}}
                 <a href="{{ url('/') }}" class="d-lg-none d-flex align-items-center gap-2 mb-4 text-decoration-none fw-bold fs-3 text-primary">
-                    <i class="bi bi-clock-history" aria-hidden="true"></i> WorkTrack
+                    @include('componentes.logo', ['height' => 34])
                 </a>
 
                 @include('componentes.alert')

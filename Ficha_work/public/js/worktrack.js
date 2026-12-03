@@ -1,4 +1,4 @@
-/* WorkTrack - mejoras de usabilidad compartidas (auth, admin y trabajador) */
+/* Trackify - mejoras de usabilidad compartidas (auth, admin y trabajador) */
 (function () {
     'use strict';
 

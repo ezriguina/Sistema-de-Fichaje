@@ -1,7 +1,7 @@
 <aside class="sidebar no-print" id="sidebar">
 
     <a href="{{ route('admin.dashboard') }}" class="sidebar-brand">
-        <i class="bi bi-clock-history"></i> WorkTrack <small>Admin</small>
+        @include('componentes.logo', ['height' => 30]) <small>Admin</small>
     </a>
 
     <nav class="sidebar-nav">

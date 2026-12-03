@@ -1,13 +1,13 @@
 @php
-    $siteName = 'WorkTrack';
-    $title = 'WorkTrack | Control horario y registro de jornada online para empresas';
+    $siteName = 'Trackify';
+    $title = 'Trackify | Control horario y registro de jornada online para empresas';
     $description = 'Software de control horario: ficha entradas, salidas y pausas, gestiona trabajadores, horarios e incidencias y genera informes de jornada en minutos.';
     $canonical = url('/');
 
     /* Preguntas frecuentes: una sola fuente para el HTML y para los datos estructurados (FAQPage) */
     $faqs = [
-        ['q' => '¿Qué es WorkTrack?',
-         'a' => 'WorkTrack es una plataforma web de control horario. Permite a los trabajadores fichar su entrada, pausas y salida, y a la empresa gestionar plantillas, horarios, incidencias e informes desde un único panel.'],
+        ['q' => '¿Qué es Trackify?',
+         'a' => 'Trackify es una plataforma web de control horario. Permite a los trabajadores fichar su entrada, pausas y salida, y a la empresa gestionar plantillas, horarios, incidencias e informes desde un único panel.'],
         ['q' => '¿Cómo ficha un trabajador su jornada?',
          'a' => 'Desde su panel personal, con un solo clic: iniciar jornada, pausar y finalizar. El sistema calcula automáticamente el tiempo trabajado y lo guarda en su historial.'],
         ['q' => '¿Puedo ver los informes de horas de mis trabajadores?',
@@ -15,7 +15,7 @@
         ['q' => '¿Qué pasa si un trabajador olvida fichar?',
          'a' => 'Puede enviar una incidencia indicando el motivo y la hora correcta. La empresa la revisa y la aprueba o rechaza, y queda constancia de todo el proceso.'],
         ['q' => '¿Sirve para cumplir con el registro de jornada obligatorio?',
-         'a' => 'WorkTrack facilita el registro diario de la jornada de cada trabajador, que es una obligación legal en España. Te recomendamos consultar con tu asesoría laboral los requisitos concretos de tu empresa.'],
+         'a' => 'Trackify facilita el registro diario de la jornada de cada trabajador, que es una obligación legal en España. Te recomendamos consultar con tu asesoría laboral los requisitos concretos de tu empresa.'],
         ['q' => '¿Puedo gestionar varias empresas y horarios distintos?',
          'a' => 'Sí. Puedes dar de alta varias empresas, definir turnos (mañana, tarde, jornada partida...) y asignar a cada trabajador el horario que le corresponde.'],
     ];
@@ -29,7 +29,7 @@
                 '@id' => $canonical . '#organization',
                 'name' => $siteName,
                 'url' => $canonical,
-                'logo' => asset('favicon.svg'),
+                'logo' => asset('icon-512.png'),
             ],
             [
                 '@type' => 'WebSite',
@@ -81,15 +81,16 @@
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $description }}">
     <meta property="og:url" content="{{ $canonical }}">
-    {{-- TODO: crea public/img/og-cover.png (1200x630) y descomenta estas líneas para previsualizaciones al compartir:
     <meta property="og:image" content="{{ asset('img/og-cover.png') }}">
-    <meta name="twitter:image" content="{{ asset('img/og-cover.png') }}"> --}}
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo de Trackify">
+    <meta name="twitter:image" content="{{ asset('img/og-cover.png') }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $title }}">
     <meta name="twitter:description" content="{{ $description }}">
 
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
-    <link rel="apple-touch-icon" href="{{ asset('favicon.svg') }}">
+    @include('layouts._favicons')
 
     {{-- Rendimiento --}}
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -110,8 +111,8 @@
         <nav class="navbar navbar-expand-lg site-nav" aria-label="Navegación principal">
             <div class="container">
 
-                <a class="brand" href="{{ url('/') }}" aria-label="WorkTrack, inicio">
-                    <i class="bi bi-clock-history" aria-hidden="true"></i> WorkTrack
+                <a class="brand" href="{{ url('/') }}" aria-label="Trackify, inicio">
+                    @include('componentes.logo', ['height' => 38])
                 </a>
 
                 <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
@@ -151,7 +152,7 @@
                         </h1>
 
                         <p class="lead mt-4">
-                            WorkTrack ayuda a las empresas a gestionar trabajadores, fichajes, horarios e incidencias
+                            Trackify ayuda a las empresas a gestionar trabajadores, fichajes, horarios e incidencias
                             desde un único panel, y permite a cada empleado fichar en un clic.
                         </p>
 
@@ -179,7 +180,7 @@
                                     <span class="b-dot" style="background:#ff5a14"></span>
                                     <span class="b-dot" style="background:#1496ff"></span>
                                     <span class="b-dot" style="background:#22b24c"></span>
-                                    <span class="browser-url">worktrack.app/admin/fichajes</span>
+                                    <span class="browser-url">trackify.app/admin/fichajes</span>
                                 </div>
                                 <div class="browser-body">
                                     <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
@@ -395,7 +396,7 @@
         <div class="container">
             <div class="row g-4">
                 <div class="col-lg-5">
-                    <a class="brand" href="{{ url('/') }}"><i class="bi bi-clock-history" aria-hidden="true"></i> WorkTrack</a>
+                    <a class="brand" href="{{ url('/') }}">@include('componentes.logo', ['variant' => 'light', 'height' => 38])</a>
                     <p class="mt-3 mb-0" style="max-width: 360px;">
                         Plataforma de control horario y registro de jornada para empresas y trabajadores.
                     </p>
@@ -421,7 +422,7 @@
             </div>
 
             <hr class="border-secondary my-4">
-            <p class="small mb-0 text-center">&copy; {{ date('Y') }} WorkTrack. Gestión inteligente del tiempo.</p>
+            <p class="small mb-0 text-center">&copy; {{ date('Y') }} Trackify. Gestión inteligente del tiempo.</p>
         </div>
     </footer>
 

@@ -1,4 +1,4 @@
-/* WorkTrack - estilos de la landing (public_pages/landing) */
+/* Trackify - estilos de la landing (public_pages/landing) */
 
 :root {
     --wt-primary: #ff5a14;
@@ -233,3 +233,9 @@ body {
     .tablet { max-width: 320px; order: -1; }
     .phone { display: none; }
 }
+
+/* ---------- Logo (componentes/logo.blade.php) ---------- */
+.brand-logo { display: inline-flex; align-items: center; gap: .5em; line-height: 1; }
+.brand-logo img { display: block; flex-shrink: 0; }
+.brand-logo-text { font-weight: 900; letter-spacing: .02em; color: #0b0b0b; }
+.brand-logo--light .brand-logo-text { color: #fff; }
